@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Belajar Mandiri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Login Section -->
+    <div id="loginSection" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900 p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+            <div class="p-8 text-center bg-indigo-600 text-white">
+                <h1 class="text-3xl font-bold">Selamat Datang</h1>
+                <p class="mt-2 text-indigo-100 italic">Silakan masuk untuk akses materi</p>
+            </div>
+            <div class="p-8">
+                <div id="loginError" class="hidden mb-4 p-3 bg-red-100 text-red-700 rounded-lg text-sm text-center">
+                    Username atau Password salah!
+                </div>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Username</label>
+                        <input type="text" id="username" required 
+                            class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                            placeholder="admin">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Password</label>
+                        <input type="password" id="password" required 
+                            class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
+                            placeholder="••••••••">
+                    </div>
+                    <button type="submit" 
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all transform hover:-translate-y-1">
+                        Masuk Sekarang
+                    </button>
+                </form>
+                <div class="mt-6 text-center text-xs text-slate-400">
+                    Hint: admin / belajar123
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="mainApp" class="hidden">
+        <!-- Navigation -->
+        <nav class="glass sticky top-0 z-40 border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16 items-center">
+                    <div class="flex items-center space-x-2">
+                        <div class="bg-indigo-600 p-2 rounded-lg">
+                            <i class="fas fa-book-open text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">
+                            SmartLearn
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="hidden md:inline text-sm text-slate-500" id="userNameDisplay">Halo, Pengguna</span>
+                        <button onclick="logout()" class="text-slate-400 hover:text-red-500 transition-colors">
+                            <i class="fas fa-sign-out-alt text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Header -->
+        <header class="bg-white border-b border-slate-200 py-12">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold text-slate-900 sm:text-5xl">Materi Belajar Kamu</h2>
+                <p class="mt-4 text-xl text-slate-500">Pilih modul yang ingin kamu pelajari hari ini.</p>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-indigo-100 flex items-center justify-center">
+                        <i class="fas fa-code text-5xl text-indigo-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Web Development</span>
+                        <h3 class="text-xl font-bold mt-2">Dasar HTML & CSS</h3>
+                        <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                            Pelajari struktur dasar pembuatan website dari nol dengan tag-tag HTML modern.
+                        </p>
+                        <button onclick="alert('Membuka Modul HTML...')" class="mt-6 w-full py-2 bg-slate-50 border border-slate-200 rounded-lg font-semibold hover:bg-indigo-50 hover:border-indigo-200 transition-all text-indigo-600">
+                            Buka Materi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-purple-100 flex items-center justify-center">
+                        <i class="fas fa-language text-5xl text-purple-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-purple-600 uppercase tracking-wider">Bahasa</span>
+                        <h3 class="text-xl font-bold mt-2">English for Beginner</h3>
+                        <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                            Tingkatkan kemampuan komunikasi bahasa Inggris untuk keperluan sehari-hari.
+                        </p>
+                        <button onclick="alert('Membuka Modul English...')" class="mt-6 w-full py-2 bg-slate-50 border border-slate-200 rounded-lg font-semibold hover:bg-purple-50 hover:border-purple-200 transition-all text-purple-600">
+                            Buka Materi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="h-40 bg-amber-100 flex items-center justify-center">
+                        <i class="fas fa-calculator text-5xl text-amber-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Matematika</span>
+                        <h3 class="text-xl font-bold mt-2">Aljabar Dasar</h3>
+                        <p class="mt-3 text-slate-600 text-sm leading-relaxed">
+                            Memahami konsep variabel, persamaan, dan logika perhitungan matematika.
+                        </p>
+                        <button onclick="alert('Membuka Modul Aljabar...')" class="mt-6 w-full py-2 bg-slate-50 border border-slate-200 rounded-lg font-semibold hover:bg-amber-50 hover:border-amber-200 transition-all text-amber-600">
+                            Buka Materi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4 text-center text-slate-400 text-sm">
+                &copy; 2024 SmartLearn App. Dibuat untuk bahan belajar mandiri.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Data Login Sederhana (Ganti di sini jika ingin mengubah pass)
+        const ADMIN_USER = "admin";
+        const ADMIN_PASS = "belajar123";
+
+        const loginSection = document.getElementById('loginSection');
+        const mainApp = document.getElementById('mainApp');
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+
+        // Cek jika sudah login sebelumnya (menggunakan localStorage)
+        window.onload = () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                showApp();
+            }
+        };
+
+        // Handle Login
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+
+            if (user === ADMIN_USER && pass === ADMIN_PASS) {
+                localStorage.setItem('isLoggedIn', 'true');
+                showApp();
+            } else {
+                loginError.classList.remove('hidden');
+                setTimeout(() => {
+                    loginError.classList.add('hidden');
+                }, 3000);
+            }
+        });
+
+        function showApp() {
+            loginSection.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            document.getElementById('userNameDisplay').innerText = `Halo, ${ADMIN_USER}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            location.reload();
+        }
+    </script>
+</body>
+</html>
